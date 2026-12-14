@@ -13,3 +13,5 @@ def answer_question_endpoint(request: RAGRequest):
         return answer_question(request.question)
     except CustomException as e:
         raise HTTPException(status_code=400, detail=str(e.__cause__))
+    except RuntimeError as e:
+        raise HTTPException(status_code=503, detail=str(e))

@@ -13,3 +13,5 @@ def predict_endpoint(request: PredictionRequest):
         return predict(request.symptoms)
     except CustomException as e:
         raise HTTPException(status_code=400, detail=str(e.__cause__))
+    except RuntimeError as e:
+        raise HTTPException(status_code=503, detail=str(e))
