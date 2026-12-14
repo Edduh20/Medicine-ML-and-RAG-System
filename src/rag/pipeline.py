@@ -106,7 +106,7 @@ def answer_question(question: str) -> dict:
             logger.warning(err_msg)
             continue
 
-    raise RuntimeError("All LLM providers failed -> " + " | ".join(errors))[cite: 7]
+    raise RuntimeError("All LLM providers failed -> " + " | ".join(errors))
 
 
 if __name__ == "__main__":
