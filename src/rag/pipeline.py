@@ -63,6 +63,7 @@ def answer_question(question: str) -> dict:
         return _cache["answers"][cleaned_question]
 
     providers = ["gemini", "groq", "cohere", "mistral"]
+    errors = []
 
     for provider in providers:
         try:
@@ -100,10 +101,12 @@ def answer_question(question: str) -> dict:
             return response
 
         except Exception as e:
-            logger.warning(f"{provider} failed: {e}")
+            err_msg = f"{provider}: {type(e).__name__}: {e}"
+            errors.append(err_msg)
+            logger.warning(err_msg)
             continue
 
-    raise RuntimeError("All LLM providers failed.")
+    raise RuntimeError("All LLM providers failed -> " + " | ".join(errors))[cite: 7]
 
 
 if __name__ == "__main__":
