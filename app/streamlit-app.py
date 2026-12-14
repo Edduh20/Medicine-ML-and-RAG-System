@@ -1,6 +1,8 @@
 import streamlit as st
 import requests
 
+st.set_page_config(page_title="Diagnos AI Console", page_icon="🩺", layout="wide")
+
 API_URL = "https://diagnosai-dmuc.onrender.com"
 
 st.set_page_config(page_title="Medicine Recommendation System", layout="wide")
