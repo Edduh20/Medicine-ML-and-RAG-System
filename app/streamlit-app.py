@@ -14,7 +14,7 @@ st.markdown(
 
 tab1, tab2 = st.tabs(["Disease prediction", "Medical assistant"])
 
-VALID_SYMPTOMS = [
+valid_symptoms = [
     'abdominal_pain', 'acidity', 'acute_liver_failure', 'altered_sensorium', 'anxiety',
     'back_pain', 'blackheads', 'bladder_discomfort', 'blister', 'bloody_stool',
     'blurred_and_distorted_vision', 'breathlessness', 'bruising', 'burning_micturition',
@@ -50,7 +50,7 @@ VALID_SYMPTOMS = [
 with tab1:
     select_symptoms = st.multiselect(
         "Select your symptoms",
-        options=VALID_SYMPTOMS,
+        options=valid_symptoms,
         help="Select one or more symptoms from the list to predict the disease"
     )
 
