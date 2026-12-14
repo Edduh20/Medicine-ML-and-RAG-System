@@ -4,10 +4,10 @@ from api.schemas.rag import RAGRequest
 from src.rag.pipeline import answer_question
 from src.utils.exception import CustomException
 
-router = APIRouter(prefix="/rag", tags=["RAG"])
+router = APIRouter(prefix="/answer_question", tags=["RAG"])
 
 
-@router.post("/answer_question")
+@router.post("/")
 def answer_question_endpoint(request: RAGRequest):
     try:
         return answer_question(request.question)
