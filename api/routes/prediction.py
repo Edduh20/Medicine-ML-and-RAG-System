@@ -7,7 +7,7 @@ from src.utils.exception import CustomException
 router = APIRouter(prefix="/predict", tags=["Prediction"])
 
 
-@router.post("/predict")
+@router.post("/")
 def predict_endpoint(request: PredictionRequest):
     try:
         return predict(request.symptoms)

@@ -7,7 +7,7 @@ from src.utils.exception import CustomException
 router = APIRouter(prefix="/rag", tags=["RAG"])
 
 
-@router.post("/answer")
+@router.post("/answer_question")
 def answer_question_endpoint(request: RAGRequest):
     try:
         return answer_question(request.question)
